@@ -1,0 +1,8 @@
+{
+  "name": "Pafeta Diário",
+  "description": "O portal oficial do jornal da escola, trazendo notícias, eventos e a voz dos estudantes.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ]
+}
