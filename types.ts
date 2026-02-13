@@ -1,4 +1,11 @@
 
+export interface Comment {
+  id: string;
+  userName: string;
+  text: string;
+  date: string;
+}
+
 export interface Episode {
   id: string;
   title: string;
@@ -17,12 +24,53 @@ export interface Season {
   episodes: Episode[];
 }
 
-export interface ContentBlock {
+export interface MovableBlock {
   id: string;
-  type: 'heading' | 'subheading' | 'paragraph' | 'image' | 'video' | 'audio' | 'question' | 'choices' | 'textInput';
-  value: string; // Para question/paragraph/etc
-  caption?: string; // Para imagens
-  options?: string[]; // Para múltipla escolha (choices)
+  type: 'text' | 'image' | 'video' | 'audio' | 'sketch';
+  content: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  styles?: {
+    bold?: boolean;
+    italic?: boolean;
+    underline?: boolean;
+    strike?: boolean;
+    highlight?: boolean;
+    fontFamily?: 'serif' | 'sketch' | 'sans';
+    fontSize?: 'sm' | 'md' | 'lg' | 'xl';
+    align?: 'left' | 'center' | 'right';
+    strokeColor?: string;
+    strokeWidth?: number;
+  };
+}
+
+export interface Exercise {
+  id: string;
+  question: string;
+  options: string[];
+  correctIndex: number;
+  mediaUrl?: string;
+  mediaType?: 'image' | 'video' | 'audio';
+}
+
+export interface Mission {
+  id: string;
+  title: string;
+  description: string;
+  points: number;
+  exercises: Exercise[];
+  imageUrl?: string;
+  isCompleted?: boolean;
+}
+
+export interface FooterBlock {
+  id: string;
+  type: 'text' | 'image' | 'link';
+  content: string;
+  title?: string;
+  width: '1/4' | '1/2' | 'full';
 }
 
 export interface Article {
@@ -31,14 +79,16 @@ export interface Article {
   excerpt: string;
   content: string;
   author: string;
+  authorEmail?: string;
   date: string;
   category: Category;
   imageUrl: string;
   featured?: boolean;
-  type: 'news' | 'blog' | 'activity' | 'opinion' | 'webseries' | 'podcast';
-  contentBlocks?: ContentBlock[];
-  seriesSummary?: string;
+  type: 'news' | 'blog' | 'activity' | 'opinion' | 'webseries' | 'podcast' | 'canvas';
+  canvasBlocks?: MovableBlock[];
   seasons?: Season[];
+  likes?: number;
+  comments?: Comment[];
 }
 
 export enum Category {
@@ -48,20 +98,48 @@ export enum Category {
   CIENCIA = 'Ciência & Tecnologia',
   OPINIAO = 'Opinião',
   WEBSERIE = 'Web Série',
-  BLOG = 'Blog dos Alunos',
+  BLOG = 'Blog da Comunidade',
   ATIVIDADES = 'Atividades Extras',
   ESCANDALO = 'Escândalo',
-  PODCAST = 'Pafeta Cast'
+  PODCAST = 'Pafeta Cast',
+  FUTURO = 'Sala do Futuro'
 }
 
+export type UserRole = 'student' | 'teacher' | 'redacao';
+
 export interface User {
+  id: string;
   name: string;
   email: string;
-  birthDate?: string;
-  age?: number;
-  role: 'student' | 'teacher' | 'admin';
-  isBanned?: boolean; 
-  createdAt?: number;
+  role: UserRole;
+  points: number;
+  photoUrl?: string;
+  bio?: string;
+  followers?: number;
+  following?: number;
+  isBanned?: boolean;
+  completedMissions?: string[];
+}
+
+export interface CommunityMessage {
+  id: string;
+  userName: string;
+  userEmail: string;
+  text: string;
+  timestamp: string;
+  isAdmin?: boolean;
+  color: string;
+  replyTo?: {
+    id: string;
+    userName: string;
+    text: string;
+  };
+  recipientName?: string;
+  sticker?: string;
+  attachment?: {
+    type: 'image' | 'video';
+    url: string;
+  };
 }
 
 export interface ChatMessage {
@@ -69,15 +147,20 @@ export interface ChatMessage {
   text: string;
 }
 
-export interface CommunityMessage {
-  id: string;
-  userName: string;
-  text: string;
-  timestamp: string;
-  isAdmin?: boolean;
-  color: string;
-  attachment?: {
-    type: 'image' | 'video';
-    url: string;
-  };
+export interface FooterConfig {
+  aboutText: string;
+  schoolName: string;
+  boardInfo: string;
+  sedLink: string;
+  contactEmail: string;
+  supportTitle: string;
+  supportText: string;
+  footerCredit: string;
+}
+
+export interface SiteConfig {
+  primaryColor: string;
+  siteName: string;
+  heroFont: string;
+  footer: FooterConfig;
 }

@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
-import { Article } from '../types';
+import { ArrowRight, ChevronLeft, ChevronRight, Tv, Mic, Newspaper, PenTool, Flame } from 'lucide-react';
+import { Article, Category } from '../types';
 
 interface CarouselProps {
   articles: Article[];
@@ -12,9 +12,10 @@ const Carousel: React.FC<CarouselProps> = ({ articles, onArticleClick }) => {
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
+    if (articles.length <= 1) return;
     const timer = setInterval(() => {
       setCurrent((prev) => (prev + 1) % articles.length);
-    }, 5000);
+    }, 6000);
     return () => clearInterval(timer);
   }, [articles.length]);
 
@@ -25,47 +26,78 @@ const Carousel: React.FC<CarouselProps> = ({ articles, onArticleClick }) => {
 
   const active = articles[current];
 
+  const getIcon = (type: string, category: string) => {
+    if (category === Category.ESCANDALO) return <Flame size={20} />;
+    switch (type) {
+      case 'webseries': return <Tv size={20} />;
+      case 'podcast': return <Mic size={20} />;
+      case 'blog': return <PenTool size={20} />;
+      default: return <Newspaper size={20} />;
+    }
+  };
+
+  const getLabel = (type: string) => {
+    switch (type) {
+      case 'webseries': return 'ASSISTIR AGORA';
+      case 'podcast': return 'OUVIR PODCAST';
+      default: return 'LER MATÉRIA COMPLETA';
+    }
+  };
+
   return (
-    <div className="relative group h-[400px] lg:h-[500px] rounded-3xl overflow-hidden shadow-2xl border border-slate-200">
+    <div className="relative h-[450px] lg:h-[600px] w-full bg-slate-900 rounded-[4rem] border-8 border-slate-900 overflow-hidden shadow-[20px_20px_0_0_#eab308] group transition-all duration-500 hover:translate-x-[-4px] hover:translate-y-[-4px] hover:shadow-[24px_24px_0_0_#eab308]">
       <div className="absolute inset-0 transition-opacity duration-1000">
         <img 
           src={active.imageUrl} 
           alt={active.title}
-          className="w-full h-full object-cover animate-in fade-in zoom-in-105 duration-1000"
+          className="w-full h-full object-cover opacity-60 scale-105 group-hover:scale-110 transition-transform duration-[2000ms]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent flex flex-col justify-end p-6 lg:p-12">
-          <div className="flex gap-4 items-center mb-4">
-            <span className="px-4 py-1.5 bg-yellow-400 text-slate-900 text-xs font-black rounded-full uppercase tracking-widest">
-              Destaque: {active.category}
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent flex flex-col justify-end p-8 lg:p-16">
+          <div className="flex gap-4 items-center mb-6 animate-in slide-in-from-left-8 duration-500">
+            <span className={`px-5 py-2 ${active.category === Category.ESCANDALO ? 'bg-red-600' : 'bg-yellow-400'} text-slate-900 text-[10px] font-black rounded-xl uppercase tracking-[0.2em] flex items-center gap-2 shadow-xl`}>
+              {getIcon(active.type, active.category)}
+              {active.category}
             </span>
           </div>
-          <h2 className="text-white text-2xl lg:text-5xl font-black mb-4 lg:mb-6 max-w-4xl leading-tight">
+          
+          <h2 className="text-white text-4xl lg:text-7xl font-sketch italic mb-6 max-w-5xl leading-[1.1] animate-in slide-in-from-bottom-8 duration-700">
             {active.title}
           </h2>
+          
+          <p className="text-slate-300 text-lg lg:text-xl font-medium max-w-2xl mb-10 line-clamp-2 opacity-80 animate-in slide-in-from-bottom-4 duration-700 delay-100">
+            {active.excerpt}
+          </p>
+
           <button 
             onClick={() => onArticleClick(active)}
-            className="flex items-center gap-2 text-yellow-400 font-black group-hover:gap-4 transition-all w-fit"
+            className="flex items-center gap-4 bg-white text-slate-900 px-10 py-5 rounded-[2rem] font-black uppercase text-xs shadow-2xl hover:bg-yellow-400 transition-all w-fit animate-in fade-in duration-1000 delay-300 group/btn"
           >
-            LER MATÉRIA COMPLETA <ArrowRight size={20} />
+            {getLabel(active.type)} 
+            <ArrowRight size={20} className="group-hover/btn:translate-x-2 transition-transform" />
           </button>
         </div>
       </div>
 
-      <div className="absolute bottom-4 right-12 flex gap-2">
+      <div className="absolute bottom-8 right-12 flex gap-3">
         {articles.map((_, i) => (
-          <div 
+          <button 
             key={i} 
-            className={`h-1.5 rounded-full transition-all ${i === current ? 'w-8 bg-yellow-400' : 'w-2 bg-white/50'}`}
+            onClick={() => setCurrent(i)}
+            className={`h-2 rounded-full transition-all duration-500 ${i === current ? 'w-12 bg-yellow-400' : 'w-2 bg-white/30 hover:bg-white/50'}`}
           />
         ))}
       </div>
 
-      <button onClick={prev} className="absolute left-4 top-1/2 -translate-y-1/2 p-2 bg-black/20 hover:bg-black/40 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
-        <ChevronLeft size={24} />
-      </button>
-      <button onClick={next} className="absolute right-4 top-1/2 -translate-y-1/2 p-2 bg-black/20 hover:bg-black/40 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
-        <ChevronRight size={24} />
-      </button>
+      {articles.length > 1 && (
+        <>
+          <button onClick={prev} className="absolute left-8 top-1/2 -translate-y-1/2 p-4 bg-white/10 backdrop-blur-md hover:bg-white/30 text-white rounded-full opacity-0 group-hover:opacity-100 transition-all translate-x-4 group-hover:translate-x-0">
+            <ChevronLeft size={32} />
+          </button>
+          <button onClick={next} className="absolute right-8 top-1/2 -translate-y-1/2 p-4 bg-white/10 backdrop-blur-md hover:bg-white/30 text-white rounded-full opacity-0 group-hover:opacity-100 transition-all -translate-x-4 group-hover:translate-x-0">
+            <ChevronRight size={32} />
+          </button>
+        </>
+      )}
     </div>
   );
 };

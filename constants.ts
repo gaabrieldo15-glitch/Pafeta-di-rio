@@ -2,10 +2,20 @@
 import { Article, Category, User } from './types';
 
 export const INITIAL_STAFF: User[] = [
-  { name: 'Gabriel (Admin)', email: 'gabriel@pafeta.edu.br', role: 'admin', isBanned: false },
-  { name: 'Prof. Ricardo', email: 'ricardo@teacher.com', role: 'teacher', isBanned: false },
-  { name: 'Ana Silva', email: 'ana@pafeta.edu.br', role: 'student', isBanned: false },
-  { name: 'Carlos Lima', email: 'carlos@pafeta.edu.br', role: 'student', isBanned: true }
+  { id: 'admin-1', name: 'Gabriel (Admin)', email: 'gabriel@pafeta.edu.br', role: 'redacao', points: 100, isBanned: false, bio: "O chefão da redação pafeteira.", photoUrl: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=400", followers: 450, following: 120 },
+  { id: 'teacher-1', name: 'Prof. Ricardo', email: 'ricardo@teacher.com', role: 'teacher', points: 50, isBanned: false, bio: "Orientador do jornal.", photoUrl: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400", followers: 80, following: 30 },
+  { id: 'student-1', name: 'Ana Silva', email: 'ana@pafeta.edu.br', role: 'student', points: 25, isBanned: false, bio: "Estudante do 2º ano.", photoUrl: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400", followers: 15, following: 40 }
+];
+
+export const PAFETA_STICKERS = [
+  { id: 'fire', emoji: '🔥', label: 'Furo!' },
+  { id: 'scoop', emoji: '📢', label: 'Extra!' },
+  { id: 'milk', emoji: '🧃', label: 'Achocolatado' },
+  { id: 'bell', emoji: '🔔', label: 'Bateu o Sinal' },
+  { id: 'scandal', emoji: '🕵️', label: 'Investigando' },
+  { id: 'pafeteiro', emoji: '🗞️', label: 'Pafeteiro' },
+  { id: 'omg', emoji: '😱', label: 'Babado!' },
+  { id: 'school', emoji: '🏫', label: 'Pafeta' }
 ];
 
 export const MOCK_ARTICLES: Article[] = [
@@ -13,46 +23,13 @@ export const MOCK_ARTICLES: Article[] = [
     id: 'scandal-1',
     title: 'Flagra: Merenda sumindo do depósito? Investigamos o caso!',
     excerpt: 'Fontes anônimas indicam que caixas de achocolatado sumiram misteriosamente na calada da noite.',
-    content: 'O mistério dos achocolatados tomou conta dos corredores do Bloco B.',
-    author: 'Repórter Secreto',
+    content: 'O mistério dos achocolatados tomou conta dos corredores do Pafeta.',
+    author: 'Gabriel (Admin)',
+    authorEmail: 'gabriel@pafeta.edu.br',
     date: 'Hoje',
     category: Category.ESCANDALO,
     imageUrl: 'https://images.unsplash.com/photo-1578352637740-41315518b535?q=80&w=1200&auto=format&fit=crop',
     featured: true,
     type: 'news'
-  },
-  {
-    id: 'series-1',
-    title: 'Os Mistérios do Bloco C',
-    excerpt: 'Uma web série documental sobre os barulhos estranhos que acontecem após as 18h.',
-    content: '',
-    author: 'Redação Pafeta',
-    date: '10/02/2026',
-    category: Category.WEBSERIE,
-    imageUrl: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=800',
-    type: 'webseries',
-    seasons: [
-      {
-        id: 's1',
-        number: 1,
-        title: 'Temporada 1: O Início',
-        description: 'A primeira investigação.',
-        episodes: [
-          { id: 'e1', title: 'O Portão Trancado', duration: '12:00', description: '', thumbnailUrl: '' },
-          { id: 'e2', title: 'Sombra no Corredor', duration: '15:30', description: '', thumbnailUrl: '' }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'blog-1',
-    title: 'Minha primeira semana no Pafeta: Expectativa vs Realidade',
-    excerpt: 'Cheguei achando que seria como High School Musical, mas a escada do Bloco C me provou o contrário.',
-    content: 'A vida de calouro não é fácil...',
-    author: 'Leo do 1º Ano',
-    date: 'Ontem',
-    category: Category.BLOG,
-    imageUrl: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800',
-    type: 'blog'
   }
 ];
